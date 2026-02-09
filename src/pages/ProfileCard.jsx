@@ -21,15 +21,15 @@ export default function ProfileCard() {
         <div style={styles.iconRow}>
           <CircleIcon
             href="mailto:kanishkdse@gmail.com"
-            bg="#EA4335"
-            icon={<FaEnvelope />}
+            bg="#ffffff"
+            img="/gmail.png"
             label="Email"
           />
 
           <CircleIcon
             href="mailto:kanishk.ksingh2043@gov.in"
-            bg="#EA4335"
-            icon={<FaEnvelope />}
+            bg="#ffffff"
+            img="/govmail.png"
             label="Email"
           />
 
@@ -61,7 +61,7 @@ export default function ProfileCard() {
 
 /* ---------- Reusable Circular Icon ---------- */
 
-function CircleIcon({ href, icon, bg, label }) {
+function CircleIcon({ href, bg, label, icon, img }) {
   return (
     <a
       href={href}
@@ -73,7 +73,18 @@ function CircleIcon({ href, icon, bg, label }) {
         background: bg
       }}
     >
-      {icon}
+      {img ? (
+        <img
+          src={img}
+          alt={label}
+          style={{
+            width: 26,
+            height: 26
+          }}
+        />
+      ) : (
+        icon
+      )}
     </a>
   );
 }
