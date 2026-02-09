@@ -1,7 +1,7 @@
 import {
   FaEnvelope,
-  FaLinkedin,
-  FaPhone,
+  FaLinkedinIn,
+  FaPhoneAlt,
   FaGlobe
 } from "react-icons/fa";
 
@@ -15,33 +15,70 @@ export default function ProfileCard() {
           style={styles.avatar}
         />
 
-        <h2 style={styles.h2}>Mr. Kanishk Kumar Singh</h2>
-        <p style={styles.p}>Senior Assistant Director, BIPARD<br/>Gaya, Bihar</p>
+        <h2 style={styles.name}>Mr. Kanishk Kumar Singh</h2>
+        <p style={styles.role}>Senior Assistant Director, BIPARD<br/>Gaya, Bihar</p>
 
-        <div style={styles.links}>
-          <a href="mailto:kanishk.ksingh2043@gov.in">
-            <FaEnvelope /> kanishk.ksingh2043@gov.in
-          </a>
+        <div style={styles.iconRow}>
+          <CircleIcon
+            href="mailto:kanishkdse@gmail.com"
+            bg="#EA4335"
+            icon={<FaEnvelope />}
+            label="Email"
+          />
 
-          <a href="mailto:kanishkdse@gmail.com">
-            <FaEnvelope /> kanishkdse@gmail.com
-          </a>
+          <CircleIcon
+            href="mailto:kanishk.ksingh2043@gov.in"
+            bg="#EA4335"
+            icon={<FaEnvelope />}
+            label="Email"
+          />
 
-          <a
+          <CircleIcon
+            href="tel:+91 7543028250"
+            bg="#25D366"
+            icon={<FaPhoneAlt />}
+            label="Call"
+          />
+
+          <CircleIcon
             href="http://linkedin.com/in/kanishk-singh-696b1212"
-            target="_blank"
-          >
-            <FaLinkedin /> LinkedIn
-          </a>
+            bg="#0A66C2"
+            icon={<FaLinkedinIn />}
+            label="LinkedIn"
+          />
 
-            <a href="tel:+917543028250">
-            <FaPhone /> +91 7543028250
-          </a>
+          <CircleIcon
+            href="https://yourwebsite.com"
+            bg="#111827"
+            icon={<FaGlobe />}
+            label="Website"
+          />
         </div>
       </div>
     </div>
   );
 }
+
+/* ---------- Reusable Circular Icon ---------- */
+
+function CircleIcon({ href, icon, bg, label }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      style={{
+        ...styles.circle,
+        background: bg
+      }}
+    >
+      {icon}
+    </a>
+  );
+}
+
+/* ---------- Styles ---------- */
 
 const styles = {
   container: {
@@ -49,37 +86,52 @@ const styles = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    background: "#f4f6f8"
+    background: "linear-gradient(135deg, #eef2ff, #f8fafc)"
   },
   card: {
     width: 320,
-    padding: 24,
+    padding: 28,
     background: "#ffffff",
-    borderRadius: 16,
+    borderRadius: 22,
     textAlign: "center",
-    boxShadow: "0 10px 25px rgba(0,0,0,0.12)"
+    boxShadow: "0 15px 35px rgba(0,0,0,0.12)"
   },
   avatar: {
     width: 96,
     height: 96,
     borderRadius: "50%",
-    marginBottom: 12
+    marginBottom: 14
   },
-  links: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 14,
-    marginTop: 20
-  },
-    h2: {
-        color: "#555",
+  name: {
+    color: "#111827",
     fontSize: 22,
-    margin: "12px 0 6px"
+    margin: 0,
+    fontWeight: 600
   },
-    p: {
-    fontSize: 14,
-    color: "#555",
-    margin: 0
+  role: {
+    marginTop: 6,
+    color: "#6b7280",
+    fontSize: 14
+  },
+  iconRow: {
+    marginTop: 26,
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "0 6px"
+  },
+  circle: {
+    width: 56,
+    height: 56,
+    borderRadius: "50%",
+    color: "#ffffff",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: 20,
+    textDecoration: "none",
+    boxShadow: "0 8px 20px rgba(0,0,0,0.18)",
+    transition: "transform 0.2s ease, box-shadow 0.2s ease",
+    cursor: "pointer",
+    transform: "scale(1.08)"
   }
- 
 };

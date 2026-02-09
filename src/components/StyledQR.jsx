@@ -13,7 +13,7 @@ export default function StyledQR() {
       qrInstance.current = new QRCodeStyling({
         width: 260,
         height: 260,
-        data: "https://kanishk-phi.vercel.app/profile", // change after deploy
+        data: "https://kanishk-phi.vercel.app/profile",
         margin: 10,
 
         dotsOptions: {
