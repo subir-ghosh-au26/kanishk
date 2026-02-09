@@ -1,7 +1,7 @@
 import { QRCodeCanvas } from "qrcode.react";
 
 export default function QRGenerator() {
-  const profileUrl = "http://localhost:5173/profile"; 
+  const profileUrl = "https://kanishk-phi.vercel.app/profile"; 
   
   return (
     <div style={{ textAlign: "center", marginTop: 50 }}>
